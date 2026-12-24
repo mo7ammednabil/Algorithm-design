@@ -7,6 +7,7 @@ A simple console-based C++17 program for managing students and ranking them by g
 - Search by ID using **Binary Search** (on a copy sorted by ID)
 - Search by name using **Linear Search**
 - Sort students by grade (highest first) using **Bubble Sort**
+- Sort by grade using **Quick Sort** (menu option 10)
 - Display top 10 students
 - Compare execution time of **Bubble Sort** vs **Merge Sort** on random data (1000, 5000, 10000 students)
 - Saves data to `students.txt` and loads it on startup
@@ -15,7 +16,7 @@ A simple console-based C++17 program for managing students and ranking them by g
 - `main.cpp` - menu, input/output, file handling, program flow
 - `student.h` - `Student` struct definition
 - `algorithms.h` - function declarations for sorting/searching
-- `algorithms.cpp` - implementations of Bubble Sort, Merge Sort, Linear Search, Binary Search
+- `algorithms.cpp` - implementations of Bubble Sort, Merge Sort, Quick Sort, Linear Search, Binary Search
 
 ## Compile
 Make sure you have a C++17 compiler (like `g++`) installed.
@@ -67,6 +68,12 @@ id|name|grade
   - Best case: `O(1)`
   - Average/Worst case: `O(n)`
 - **Space complexity:** `O(1)`
+
+### 5. Quick Sort (menu option 10)
+- **What it does:** Partitions students into grades above, equal to, and below a middle-element pivot, then sorts the remaining partitions in descending order.
+- **Time complexity:** Typically `O(n log n)`, worst case `O(n^2)`.
+- **Space complexity:** `O(log n)` stack space due to recursing on the smaller partition.
+- **Note:** Equal grades may change relative order. Option 10 saves the sorted list.
 
 ## Notes
 - IDs must be unique and positive.
