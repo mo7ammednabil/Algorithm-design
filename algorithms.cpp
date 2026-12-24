@@ -68,6 +68,37 @@ void mergeSortByGradeDesc(std::vector<Student>& students) {
     mergeSortRec(students, 0, static_cast<int>(students.size()) - 1);
 }
 
+// Quick Sort: partition into grades above, equal to, and below the pivot.
+// Recurse on the smaller partition to keep stack usage O(log n).
+static void quickSortRange(std::vector<Student>& arr, int left, int right) {
+    while (left < right) {
+        const int pivot = arr[left + (right - left) / 2].grade;
+        int higher = left, current = left, lower = right;
+        while (current <= lower) {
+            if (arr[current].grade > pivot) {
+                std::swap(arr[higher++], arr[current++]);
+            } else if (arr[current].grade < pivot) {
+                std::swap(arr[current], arr[lower--]);
+            } else {
+                ++current;
+            }
+        }
+        if (higher - left < right - lower) {
+            quickSortRange(arr, left, higher - 1);
+            left = lower + 1;
+        } else {
+            quickSortRange(arr, lower + 1, right);
+            right = higher - 1;
+        }
+    }
+}
+
+// Sort by grade in descending order. Equal grades need not retain their order.
+void quickSortByGradeDesc(std::vector<Student>& students) {
+    if (students.size() <= 1) return;
+    quickSortRange(students, 0, static_cast<int>(students.size()) - 1);
+}
+
 // Linear Search: check each element one by one until we find the name.
 // Returns the index of the student, or -1 if not found.
 int linearSearchByName(const std::vector<Student>& students, const std::string& name) {
