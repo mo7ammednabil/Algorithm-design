@@ -8,6 +8,7 @@
 // Sorting
 void bubbleSortByGradeDesc(std::vector<Student>& students);
 void mergeSortByGradeDesc(std::vector<Student>& students);
+void quickSortByGradeDesc(std::vector<Student>& students);
 
 // Searching
 int linearSearchByName(const std::vector<Student>& students, const std::string& name);
