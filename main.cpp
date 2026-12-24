@@ -249,6 +249,17 @@ void sortAndDisplayByGrade(std::vector<Student>& students) {
     displayAll(students);
 }
 
+void quickSortAndDisplayByGrade(std::vector<Student>& students) {
+    if (students.empty()) {
+        std::cout << "No students to sort.\n";
+        return;
+    }
+    quickSortByGradeDesc(students);
+    saveStudents(students);
+    std::cout << "Students sorted by grade (highest first) using Quick Sort:\n";
+    displayAll(students);
+}
+
 void displayTop10(const std::vector<Student>& students) {
     if (students.empty()) {
         std::cout << "No students to display.\n";
@@ -330,6 +341,7 @@ void showMenu() {
     std::cout << "7. Display top 10 students\n";
     std::cout << "8. Compare Bubble Sort vs Merge Sort\n";
     std::cout << "9. Exit\n";
+    std::cout << "10. Sort by grade (Quick Sort) and display all\n";
     std::cout << "Choose an option: ";
 }
 
@@ -344,7 +356,7 @@ int main() {
         int choice;
         if (!(std::cin >> choice)) {
             clearInput();
-            std::cout << "Invalid input. Please enter a number from 1 to 9.\n";
+            std::cout << "Invalid input. Please enter a number from 1 to 10.\n";
             continue;
         }
         clearInput();
@@ -379,8 +391,11 @@ int main() {
                 std::cout << "Goodbye!\n";
                 running = false;
                 break;
+            case 10:
+                quickSortAndDisplayByGrade(students);
+                break;
             default:
-                std::cout << "Please choose a valid option (1-9).\n";
+                std::cout << "Please choose a valid option (1-10).\n";
                 break;
         }
     }
